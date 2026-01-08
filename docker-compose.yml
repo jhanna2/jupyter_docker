@@ -1,0 +1,79 @@
+services:
+  jupyter:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: jupyter-scipy-notebook
+    
+    # Security: Run as non-root user (jovyan UID=1000)
+    # The base image already configures this, but we reinforce it
+    user: "1000:100"
+    
+    # Bind ONLY to localhost - never expose to the internet
+    # Access via http://127.0.0.1:8888
+    ports:
+      - "127.0.0.1:8888:8888"
+    
+    # Mount ONLY specific working directories
+    # Explicitly NOT mounting: site-packages, venvs, system dirs, jupyter runtime
+    volumes:
+      # Notebooks - your Jupyter notebooks
+      - ./notebooks:/home/jovyan/notebooks
+      
+      # Input datasets - read-only recommended for data integrity
+      - ./input_datasets:/home/jovyan/input_datasets:ro
+      
+      # Generated outputs - analysis results, reports, etc.
+      - ./outputs:/home/jovyan/outputs
+      
+      # Experiment artifacts - models, checkpoints, logs
+      - ./experiment_artifacts:/home/jovyan/experiment_artifacts
+    
+    environment:
+      # Jupyter configuration
+      # Token auth is default, but we ensure it's not disabled
+      - JUPYTER_ENABLE_LAB=yes
+      
+      # Grant sudo only if absolutely needed (disabled by default)
+      # - GRANT_SUDO=yes
+      
+      # Set timezone if needed
+      # - TZ=America/New_York
+    
+    # Security: Drop all capabilities except those needed
+    cap_drop:
+      - ALL
+    
+    # Security: Read-only root filesystem (container security best practice)
+    # Commented out as Jupyter needs to write to some locations
+    # read_only: true
+    
+    # Security: No new privileges escalation
+    security_opt:
+      - no-new-privileges:true
+    
+    # Resource limits (adjust based on your needs)
+    deploy:
+      resources:
+        limits:
+          memory: 8G
+        reservations:
+          memory: 2G
+    
+    # Restart policy
+    restart: unless-stopped
+    
+    # Health check
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1:8888/api || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+# Network configuration - isolated network
+networks:
+  default:
+    driver: bridge
+    driver_opts:
+      com.docker.network.bridge.enable_ip_masquerade: "true"

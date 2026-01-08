@@ -1,0 +1,52 @@
+# Python packages to install at Docker build time
+# Add packages here, then rebuild the image with:
+#   docker-compose build --no-cache
+#
+# The scipy-notebook base image already includes:
+# - numpy, scipy, pandas, matplotlib, seaborn
+# - scikit-learn, scikit-image
+# - sympy, statsmodels
+# - And many more scientific packages
+#
+# See full list: https://jupyter-docker-stacks.readthedocs.io/en/latest/using/selecting.html#jupyter-scipy-notebook
+
+# ============================================
+# Add your custom packages below
+# ============================================
+
+# Example packages (uncomment as needed):
+
+# Data processing & analysis
+# polars
+# pyarrow
+# dask
+
+# Machine learning
+# xgboost
+# lightgbm
+# tensorflow
+# torch
+
+# Visualization
+# plotly
+# altair
+# bokeh
+
+# API & networking
+# requests
+# httpx
+# aiohttp
+
+# Database connectors
+# sqlalchemy
+# psycopg2-binary
+# pymongo
+
+# Utilities
+# tqdm
+# python-dotenv
+# pyyaml
+
+# ============================================
+# Your packages below this line
+# ============================================

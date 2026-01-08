@@ -1,0 +1,57 @@
+# Ignore mount directories during build (they're mounted at runtime)
+notebooks/
+input_datasets/
+outputs/
+experiment_artifacts/
+
+# Python artifacts - never include in image
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments - explicitly excluded
+venv/
+ENV/
+env/
+.venv/
+.env/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+
+# IDE and editor files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Git
+.git/
+.gitignore
+
+# Docker files we don't need in context
+*.md
+!README.md
